@@ -1,0 +1,92 @@
+# Testing
+
+## Automatic
+
+`npm run verify` runs all of these. State on December 18, 2026: 148 tests pass, proof holds.
+
+| File | Covers |
+|---|---|
+| `tests/engine.test.ts` | Every verdict rule, right of way, agreements, landing check |
+| `tests/compat.test.ts` | Which signature changes break callers |
+| `tests/order.test.ts` | Landing order, chains, circles |
+| `tests/timeline.test.ts` | The history on the page: order, no account ids, nothing about hidden work |
+| `tests/live.test.ts` | The side-by-side view of the agents |
+| `tests/contracts.test.ts` | Contract names, limits, hidden characters |
+| `tests/scan.test.ts` | Scanner: TypeScript, JavaScript, Python, index files, pull request check |
+| `tests/rehearse.test.ts` | Merge rehearsal with a real repository and real branches |
+| `tests/crew.test.ts` | The agent runner with real git. Only here a stand-in replaces the AI, so tests cost nothing |
+| `tests/service.test.ts` | The whole demo story, hidden work items, permissions |
+| `tests/store.test.ts` | Four writers at the same instant, nothing lost. The list of repositories, over several pages |
+| `tests/page.test.ts`, `tests/panel.test.ts` | The real screens against the real backend: sample data, accept while refreshing, refresh without flicker, a failed refresh, hidden work items, withdrawing. Only Jira, storage and the browser are replaced |
+| `demo/proof.mjs` | Real git branches, merges and tests |
+
+On December 18 the scanner also read 5,168 source files of other projects (from `node_modules`) without a crash.
+
+Also checked on December 17, outside `verify`: the manifest passes the Forge CLI 16.2.0 schema, and Forge's own bundler builds the backend and both screens.
+
+On December 17 the app was also deployed to development and installed on a live site.
+
+### Checked on a live site
+
+On December 18, on a real Jira site with the development version:
+
+- Sample data, **Accept**, landing order and "What happened" show what the table below expects.
+- The three Rovo buttons open the agent, and it answers about the right repository.
+- **Withdraw plan** removes the plan.
+- Dark mode and a narrow window are readable. Every button can be reached with the keyboard.
+- The landing check refuses a broken promise, makes the other side wait, and lets kept promises land.
+- The pull request check fails on GitHub when a function is renamed without its callers, and names the callers.
+- Two and three real agents finished after a person accepted (`with-14` and `with-15` in the [results](trial-results.md)).
+
+Not checked live yet: rows 4 and 8 of the table, two different people, and the production version. Automatic tests cover rows 4 and 8.
+
+## By hand, on a live site
+
+Run before recording and again on a fresh site before submitting.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Open Airspace on an empty site | A helpful empty screen, no error |
+| 2 | Load sample data | SAMPLE-12 hold, SAMPLE-14 caution, one agreement card |
+| 3 | Accept the agreement | Both become clear |
+| 4 | Load sample data again, then Reject | SAMPLE-12 stays on hold |
+| 5 | Ask the Rovo agent "Why is SAMPLE-12 on hold?" and name the repository `sample/payments` | It names SAMPLE-14 and `calculateRefund` |
+| 6 | File a plan from Claude Code, then from Codex | The second gets a hold |
+| 7 | Open the panel on a work item with a plan, and on one without | Correct verdict; a friendly message |
+| 8 | Sign in as a user who cannot see one work item | Its key appears nowhere |
+| 9 | Dark mode, and a narrow window | Everything readable |
+| 10 | Look at "Landing order" before and after Accept | First SAMPLE-14, then SAMPLE-12. After Accept the other way round |
+| 11 | In the panel, press **Withdraw plan**, then **Yes, withdraw** | "No plan yet." The plan is gone from the page too |
+| 12 | Press **Ask Rovo why**, **Help me decide** and **Give me a summary** | Rovo opens with Airspace Controller and answers about this repository |
+| 13 | Look at "What happened" after Accept | The whole story, newest first |
+
+## Real agent trial
+
+This gives the video its honest number.
+
+Run these in `airspace/`. The folder must be outside this repository and new for every run.
+
+```
+node demo/crew.mjs run <folder>/without-7 --without
+node demo/crew.mjs run <folder>/with-5 --with
+node demo/crew.mjs run <folder>/with-6 --with --agents claude,claude,claude
+node demo/crew.mjs run <folder>/with-7 --with --live --change-later
+node demo/crew.mjs replay <folder>/with-7 --speed 2
+node demo/crew.mjs summary <folder> --write
+```
+
+The runner starts the agents at the same time, each in its own worktree with only its own task. With Airspace it stops
+when an agent waits for a person, and goes on when you press Enter. It merges only work that passed the landing check.
+Then it runs all tests on the merged code. The last command writes every run to `docs/trial-results.md`, also the
+failed and unfinished ones.
+
+`--live` shows all agents side by side while they work. `replay` plays a finished run again from its own logs, and says on
+screen that it is a replay. `--change-later` starts the agent that changes shared code 10 seconds after the others, so that
+it meets work that is already under way.
+
+The runner stops a run when an agent leaves its own folder. Agents that use an outside model (OpenCode, Codex) are refused
+unless `CREW_ALLOW_OUTSIDE_MODELS=yes` is set. Set it only after the owner of the computer agrees to that run.
+
+The tasks are in `demo/crew.mjs`. Do each version at least 5 times.
+
+Say the sample is small and the tasks were designed to clash. Never present the result as a general rate.
