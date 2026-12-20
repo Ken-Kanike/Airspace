@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://ken-kanike.github.io/Airspace/">Website</a> ·
   <a href="#get-started">Get started</a> ·
+  <a href="docs/features.md">Features</a> ·
   <a href="#the-scanner">Scanner</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="https://ken-kanike.github.io/Airspace/privacy.html">Privacy</a> ·
@@ -65,9 +66,42 @@ On a hold, only the later plan waits. The earlier one keeps its right of way.
 
 ![After a person accepts, both plans are clear and the landing order turns around](media/3-accepted.png)
 
+## The Airspace page in Jira
+
+| Button | What it does |
+|---|---|
+| **Load sample data** | Adds two sample plans that clash, so you can try everything without an AI tool |
+| **Accept** | Sets the new shape an agent proposed. All affected plans are judged again |
+| **Reject** | Refuses it. The plan stays on hold, and its agent can propose another shape |
+| **Ask Rovo why** | On every plan that is on hold: Rovo explains what is in the way, and how to go on |
+| **Help me decide** | Rovo compares the old and the new shape, and says what follows from each choice |
+| **Give me a summary** | Rovo sums up who works on what, what is blocked, and what should land next |
+| **Refresh** | Loads the board again at once. It also refreshes by itself every 15 seconds |
+| **Show all** | The whole history: every plan, proposal, decision, refusal and landing |
+| **Withdraw plan** | In the panel of a work item: takes a plan off the board when its agent has given up |
+| **Connect your agent** | The setup for Claude Code, Codex and Cursor, ready to copy |
+
+When code breaks an agreement, it does not land, and the page shows both shapes:
+
+![The agreed shape next to the shape found in the code](media/8-refused-in-jira.png)
+
+## The Rovo agent
+
+**Airspace Controller** comes with the app. The three Rovo buttons open it with the question already asked. You can also find it in Rovo chat and ask in your own words.
+
+| Ask in your own words | Or press **Ask Rovo why** |
+|---|---|
+| ![The start page of Airspace Controller with questions to choose from](media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](media/rovo-sample.png) |
+
+It reads the live board, and it can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
+
+**[Everything in Airspace](docs/features.md)** lists every feature: the rules, the five MCP tools, the scanner, the plan reminder and more.
+
 ## Results with real AI agents
 
-Real Claude Code sessions got tasks that clash, each in its own copy of the code.
+Real Claude Code sessions got tasks that clash, each in its own copy of the code. This is a replay of run `with-7`, with three agents:
+
+![Three agents side by side. Two are put on hold, wait, adapt and land. All tests pass after the merge](media/7-three-agents.png)
 
 | | Finished runs | Merged tests passed |
 |---|---|---|
@@ -94,11 +128,15 @@ The branches in this demo are written by hand. It shows how the failure happens,
 
 ## Get started
 
+### In your browser
+
+[Try the demo](https://ken-kanike.github.io/Airspace/demo.html): accept an agreement, land code that breaks it, and repair it. It uses the same rules as the app, with simulated code changes. No account, nothing to install.
+
 ### In Jira
 
-Codegeist judges find the install link in our submission. Follow the [2-minute tour](docs/07-judge-instructions.md): load the sample data, see a hold, and resolve it. It needs no AI tool.
+**[Install Airspace on your Jira site](https://developer.atlassian.com/console/install/eb2f16bb-7b70-4ad4-8b74-440f247c69a1?signature=AYABeHuSnjNWHaJsV%2BeTH2YfqKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIiAhyNf6hv6atLDlOGOw1n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOQmfIWPF6GZc0QhdKMnVJVhPZ%2Fp4R4ucxgRT3KOmSbs6gMxhHwpWw7umDygrkC8AJckM9ubY6vJg9glYtlOIc%2FB4%3D&product=jira)**. You need to be an admin of a Jira Cloud site. Then follow the [2-minute tour](docs/07-judge-instructions.md): load the sample data, see a hold, and resolve it. It needs no AI tool.
 
-Everyone else can [run their own copy](#run-your-own-copy).
+You can also [run your own copy](#run-your-own-copy).
 
 ### With your AI agent
 
@@ -120,7 +158,7 @@ codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-
 |---|---|
 | `file-plan` | Before coding: what will change, and what the work relies on |
 | `check-plan` | The current verdict, and what has to land first |
-| `list-plans` | All work in progress in a repository |
+| `list-plans` | All work in progress in a repository, or the repositories that have any |
 | `propose-agreement` | On a hold: the exact new shape |
 | `finish-plan` | Before merging: compares the real code with the promise |
 
@@ -182,11 +220,14 @@ forge install
 | File | What is in it |
 |---|---|
 | [Judge instructions](docs/07-judge-instructions.md) | Try it in Jira, with or without an AI agent |
+| [Everything in Airspace](docs/features.md) | Every feature and every button |
 | [Product spec](docs/01-product-spec.md) | What we build and why |
 | [Architecture](docs/02-architecture.md) | How it works inside, every rule, security |
 | [Frontend guide](docs/04-frontend-guide.md) | The screens |
 | [Testing](docs/05-testing.md) | What is tested and how |
 | [Trial results](docs/trial-results.md) | Every run with real agents, good or bad |
+| [Proof and evidence](docs/proof.md) | Every live check with its date, and what is still open |
+| [More MCP clients](docs/more-tools.md) | VS Code and Cursor |
 | [Scanner](cli/README.md) | Commands, pull request check, limits |
 
 ## Owners
@@ -196,7 +237,7 @@ Airspace is made and owned by:
 | | GitHub | Built |
 |---|---|---|
 | **Junaid Shaikh** | [@Ken-Kanike](https://github.com/Ken-Kanike) | Rules, MCP tools, Rovo agent, scanner, agent runner, releases |
-| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, connection from Codex |
+| **Dhruv Save** | [@DHRUV-SAVE21](https://github.com/DHRUV-SAVE21) | Jira page and work item panel, agent setup tab, browser demo, plan reminder, connection from Codex |
 
 Questions and bugs: [open an issue](https://github.com/Ken-Kanike/Airspace/issues). Licence: [MIT](LICENSE).
 

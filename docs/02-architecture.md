@@ -78,7 +78,7 @@ Both are an acknowledgement, not a proof. The tests and the merge rehearsal are 
 
 A proposal closes by itself once the change has landed, or once only one side is still active.
 
-**What happened.** Every filing, proposal, decision, landing and refusal is kept as an event, in the same write as the change itself. The page shows them. Agents do not get them, because they do not need them. An event holds no account id, and events of hidden work are left out.
+**What happened.** Every filing, proposal, decision, landing and refusal is kept as an event, in the same write as the change itself. The page shows them. Agents do not get them, because they do not need them. An event holds no account id, and events of hidden work are left out. When code breaks an agreement, the event keeps the agreed and the real shape, so the page can show both.
 
 **Reading what agents write.** `{ a: A; b: B }`, `{ a: A, b: B }` and `{ a: A; b: B; }` are the same shape. A remark behind a contract name, such as `code:src/calc.ts#total (agreed)`, is cut off. Real agents wrote both, and both once led to a wrong answer.
 
@@ -88,7 +88,7 @@ A proposal closes by itself once the change has landed, or once only one side is
 
 **Time limits.** An active plan expires 8 hours after it was last filed. Landed plans are remembered for 7 days, to warn work that was already under way.
 
-**Account ids.** We store the id of whoever filed a plan or decided an agreement, because only that person may change the plan. The code has a weekly job for them. It is not in the released version yet: on December 18 Atlassian refused the report with error 401, most likely because the permission `report:personal-data` is missing. The job deletes expired plans, reports the remaining ids to Atlassian and erases the ids of closed accounts. The plans themselves stay until they expire, so other work is still protected.
+**Account ids.** We store the id of whoever filed a plan or decided an agreement, because only that person may change the plan. A weekly job looks after them, with the permission `report:personal-data`. It deletes expired plans, reports the remaining ids to Atlassian and erases the ids of closed accounts. The plans themselves stay until they expire, so other work is still protected.
 
 ## Two agents at the same instant
 
