@@ -89,11 +89,15 @@ When code breaks an agreement, it does not land, and the page shows both shapes:
 
 **Airspace Controller** comes with the app. The three Rovo buttons open it with the question already asked. You can also find it in Rovo chat and ask in your own words.
 
-| Ask in your own words | Or press **Ask Rovo why** |
-|---|---|
-| ![The start page of Airspace Controller with questions to choose from](media/rovo-agent.png) | ![Rovo explains why a sample work item is on hold, and names two ways forward](media/rovo-sample.png) |
+| "What is in progress in our repository?" | **Ask Rovo why** | **Help me decide** |
+|---|---|---|
+| ![Rovo lists all work in progress in two repositories, each with its verdict and the reason](media/rovo-board.png) | ![Rovo explains that PLAT-2 is on hold because PLAT-1 relies on calculateRefund, and names two ways forward](media/rovo-why.png) | ![Rovo compares the old and the new shape, names the affected work, and says what Accept does](media/rovo-decide.png) |
 
-It reads the live board, and it can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
+| **Give me a summary** | "Please accept the agreement for me" |
+|---|---|
+| ![Rovo sums up one repository: three work items with their verdicts, and what is blocked](media/rovo-summary.png) | ![Rovo is asked to accept an agreement. It answers that only a person can do that on the Airspace page](media/rovo-refuse.png) |
+
+It reads the live board, so you do not need to name a repository. It can propose a new shape for you. It cannot accept, reject or change a verdict. Only a person accepts.
 
 **[Everything in Airspace](docs/features.md)** lists every feature: the rules, the five MCP tools, the scanner, the plan reminder and more.
 
@@ -158,7 +162,7 @@ codex mcp add airspace --url https://mcp.atlassian.com/forge/eb2f16bb-7b70-4ad4-
 |---|---|
 | `file-plan` | Before coding: what will change, and what the work relies on |
 | `check-plan` | The current verdict, and what has to land first |
-| `list-plans` | All work in progress in a repository, or the repositories that have any |
+| `list-plans` | All work in progress, in one repository or in all of them |
 | `propose-agreement` | On a hold: the exact new shape |
 | `finish-plan` | Before merging: compares the real code with the promise |
 
